@@ -4,11 +4,15 @@
 - `final_pipeline.sh`：完整流程本體（Colab、Linux、Windows Git Bash 都能跑），每一步的輸出已存在就跳過。
 - `compare_submissions.py`：重跑的結果和當時上傳的檔案比對（是否逐位元相同、框數、label 差異、框形 IoU）。
 
+## 程式碼與權重
+
+筆記本直接 `git clone` 本 repo（https://github.com/SSDViggo/AI_CUP_public ），權重在 Git LFS（約 1.5 GB），不用另外準備。
+備用做法：把本 repo 連同 LFS 權重壓成 `CV_AI-Cup.zip` 放在 `MyDrive/AI_CUP/`，改跑筆記本的「B. 從雲端硬碟的 zip」。
+
 ## 雲端硬碟要放的東西（`MyDrive/AI_CUP/`）
 
 | 路徑 | 內容 |
 |---|---|
-| `CV_AI-Cup.zip` | 本 repo，**含 Git LFS 權重**（先 `git lfs pull` 再壓縮） |
 | `data.zip` | 下面三列打包成一個檔（解壓後是 `data/...`）；Colab 從雲端硬碟逐檔複製幾千張影像很慢，建議用 zip |
 | `data/train/`、`data/test/` | 競賽資料，底下直接是 `EO/`、`IR/` |
 | `data/train_groups.csv` | 資料集補充檔裡的 |

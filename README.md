@@ -410,6 +410,8 @@ python pipeline.py train-det --det-batch 4
   這個切分和附的偵測器當初訓練時的切分不同，所以 `yolo_ds` 的驗證集大多是附的偵測器訓練過的影像。
   `yolo_ds` 裡的影像是 `data/train` 的硬連結（同一份檔案），不要直接修改 `yolo_ds` 裡的影像。
 - `train-det` 從預訓練權重 `prb/yolo7.pt` 開始訓練 200 個 epoch（`--det-epochs`），輸入 1280。
+  `prb/yolo7.pt` 沒有放在 repo 裡，請先下載 YOLOv7 官方的 COCO 預訓練權重並改名放好：
+  `curl -L -o prb/yolo7.pt https://github.com/WongKinYiu/yolov7/releases/download/v0.1/yolov7.pt`
   附的權重原本是在大記憶體的伺服器上以 batch 8 訓練（約需 30 GB 顯示記憶體）；16 GB 的卡請把 `--det-batch` 調小。
   實測 RTX 5060 Ti 16 GB 用 `--det-batch 4` 可以跑（顯示記憶體峰值約 15 GB），一個 epoch 約 6 分鐘，200 個 epoch 約需 19 小時；想先試跑可以加 `--det-epochs 10` 之類減少 epoch 數。
 - 新權重在 `outputs/det_train/pv/weights/best.pt`。要改用它，**必須從 `detect` 重跑**（只跑 `dets` 會沿用舊偵測器的框，程式會停下來提醒）：
@@ -510,7 +512,7 @@ aicup_pv_baseline/
 │   └── labelme2yolo.py      訓練集標註 → YOLO 格式（重訓偵測器才需要）
 ├── prb/                     PRB-FPN / YOLOv7 偵測器
 │   ├── train.py  detect.py  test.py  models/  utils/  cfg/
-│   ├── yolo7.pt             預訓練權重（重訓偵測器用）
+│   ├── yolo7.pt             預訓練權重（重訓偵測器用；不在 repo 裡，需另外下載，見第 5 節）
 │   └── runs/train/pv/       已訓練好的偵測器：weights/best.pt、訓練紀錄 results.txt、opt.yaml（原始訓練參數；伺服器路徑中的使用者名稱已移除）
 ├── reason/                  成因說明（Qwen）
 │   ├── common.py            讀標註、把偵測結果寫成 prompt（訓練與推論共用）
