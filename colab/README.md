@@ -7,7 +7,7 @@
 ## 程式碼與權重
 
 筆記本直接 `git clone` 本 repo（https://github.com/SSDViggo/AI_CUP_public ），權重在 Git LFS（約 1.5 GB），不用另外準備。
-備用做法：把本 repo 連同 LFS 權重壓成 `CV_AI-Cup.zip` 放在 `MyDrive/AI_CUP/`，改跑筆記本的「B. 從雲端硬碟的 zip」。
+請用 `git clone`（筆記本已寫好）：GitHub 頁面上的「Download ZIP」不含 Git LFS 權重，`.pt` 只會是約 130 bytes 的指標檔，執行時會出現 `invalid load key, 'v'`。
 
 ## 雲端硬碟要放的東西（`MyDrive/AI_CUP/`）
 
