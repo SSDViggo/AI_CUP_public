@@ -1,0 +1,85 @@
+/outputs/
+/.venv/
+/data/*
+!/data/README.md
+__pycache__/
+*.cache
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Temporary files
+*.log
+*.tmp
+.DS_Store
+
+# Archives (share extracted data instead)
+*.zip
+*.tar
+*.tar.gz
+
+# Generated outputs
+outputs/*
+!outputs/submission.json
+
+# Large temporary training checkpoints
+**/checkpoint-*/
+
+# ---- 交接整理（handoff）新增 ----
+# 競賽官方檔案：從競賽頁下載，放法見 README 第 2 節與 progress.md
+/evaluation_kit/
+/SolarDefectDataset_supplement/
+/9_16_train_set/
+/9_30_test_set/
+# 根目錄這兩個是訓練集壓縮檔附的舊版，與 evaluation kit 版不同；請用 data/ 裡的 kit 版本
+/make_submission.py
+/sample_submission.json
+# 實驗產出：可用腳本重新產生（指令見 progress.md）
+/visualize_exprient/output/
+/visualize_exprient/tta_wbf/
+/visualize_exprient/output_gt/
+/weights/quad_refine.pt
+
+# ---- 交接整理（handoff，2026-11-22）新增 ----
+# 模組分類器權重：python tools/module_cls.py cv 再 train 約 6 分鐘可重新產生
+/weights/module_cls.pt
+
+# ---- 交接整理（handoff，2026-11-26）新增 ----
+# 課程發的期末專題說明投影片（從課程頁下載；根目錄與 stage2_deliver/ 兩份內容不同）
+/*.pptx
+/stage2_deliver/*.pptx
+# 權重：可用腳本重新產生（指令見 progress.md「外部資料預訓練模組分類器」與 methods.md 第 3 節）
+#   quad_refine_all.pt：quad_refine.py train --ids outputs/all_train_ids.txt（4060 約 10 分鐘）
+#   quad_refine_s2train.pt：只用第二階段 train.csv 訓練的四邊形修正器
+#   ext_pre_*.pt、module_cls_ext_*.pt：tools/run_ext_cls.sh＋module_cls_ext.py train（4060 約 2～3 小時）
+/weights/quad_refine_s2train.pt
+/weights/ext_pre_*.pt
+/weights/module_cls_ext_*.pt
+!/weights/module_cls_ext_cnx_mix_4060.pt
+
+# Colab 流程的輸出（colab/final_pipeline.sh）
+/outputs_*/
+
+# 報告草稿（Word 編輯中，不進 git）、Word 鎖定檔、官方撰寫說明
+/report/*.docx
+/report/*.pdf
+~$*
+/太陽能板瑕疵檢測與根因分析_報告撰寫說明文件.docx
+
+# 期中提案（含學號，不公開）
+/proposal.pdf

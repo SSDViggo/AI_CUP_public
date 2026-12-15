@@ -1,0 +1,12 @@
+name,path,hotspot,base,kind
+base1128,submissions/2026-11-28/best_0.8321/submission.json,0.37017,,
+D05,submissions/2026-11-28/1_D05_crk/submission.json,0.40407,base1128,add
+drop_color,submissions/2026-11-28/2_drop_crk/submission.json,0.37831,base1128,drop
+drop_gray,submissions/2026-11-28/3_graydrop_crk/submission.json,0.37831,base1128,drop
+combD04,submissions/2026-11-29/1_combD04/submission.json,0.43361,base1128,
+combD03,submissions/2026-11-29/2_combD03/submission.json,0.47121,combD04,add
+combD02,submissions/2026-11-29/3_combD02/submission.json,0.51242,combD03,add
+combD015,submissions/2026-11-30/1_combD015/submission.json,0.52698,combD02,add
+combD010,submissions/2026-11-30/2_combD010/submission.json,0.55325,combD015,add
+combD005,submissions/2026-11-30/3_combD005/submission.json,0.53994,combD010,add
+prune95,outputs/combD010_prune/submission.json,0.56773,combD010,drop
